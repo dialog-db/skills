@@ -1,0 +1,17 @@
+{
+  "name": "dialog-db",
+  "owner": {
+    "name": "Dialog DB"
+  },
+  "metadata": {
+    "description": "Shared agent skills for the Dialog DB project"
+  },
+  "plugins": [
+    {
+      "name": "dialog-db",
+      "source": "./plugins/dialog-db",
+      "description": "Shared agent skills for working on Dialog DB",
+      "category": "development"
+    }
+  ]
+}

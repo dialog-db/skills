@@ -1,0 +1,11 @@
+{
+  "name": "dialog-db",
+  "description": "Shared agent skills for working on Dialog DB",
+  "author": {
+    "name": "Dialog DB"
+  },
+  "homepage": "https://dialog.foundation",
+  "repository": "https://github.com/dialog-db/skills",
+  "license": "MPL-2.0",
+  "keywords": ["dialog-db", "datalog", "local-first"]
+}
