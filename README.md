@@ -34,6 +34,33 @@ this to that repository's `.claude/settings.json`:
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
 
+## Skills
+
+Five skills keep the design of a project in a design corpus: one folder,
+`design/` by default, that holds explorations, specifications, explainers, and
+a glossary that the three share.
+
+- `explore` works through a problem with a person, following Rich Hickey's
+  [Design in Practice] ([transcript]), and records the work as an exploration.
+  It grew out of the [`design` skill] that Irakli ([Gozala]) wrote for Dialog
+  DB.
+- `specify` writes the numbered specifications that state what an
+  implementation must do.
+- `explain` writes explainers that introduce the system to a newcomer.
+- `define` helps a person sift the corpus's jargon and decide which words
+  become terms, and keeps the glossary.
+- `voice` holds the shared writing voice, and a check script that tests a draft
+  against it. The other four load it.
+
+The skills read their own reference files from where Claude Code installs the
+plugin. In auto mode, which interactive sessions start in by default, those
+reads need no prompt. In Manual mode, the first read asks for permission once.
+To skip that prompt, add this rule to your settings:
+
+```json
+{ "permissions": { "allow": ["Read(~/.claude/plugins/cache/dialog-db/**)"] } }
+```
+
 ## Layout
 
 ```
@@ -41,6 +68,7 @@ Run `/plugin marketplace update dialog-db` to pull new skills.
 plugins/dialog-db/
   .claude-plugin/plugin.json         the plugin manifest
   skills/<skill-name>/SKILL.md       one directory per skill
+  shared/                            files that several skills read
 templates/SKILL.md                   starting point for a new skill
 ```
 
@@ -84,3 +112,7 @@ templates/SKILL.md                   starting point for a new skill
 [agent skills]: https://agentskills.io/
 [Dialog DB]: https://github.com/dialog-db/dialog-db
 [plugin marketplace]: https://code.claude.com/docs/en/plugin-marketplaces
+[Design in Practice]: https://www.youtube.com/watch?v=c5QF2HjHLSE
+[transcript]: https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/DesignInPractice.md
+[`design` skill]: https://github.com/dialog-db/dialog-db/blob/main/.claude/skills/design/SKILL.md
+[Gozala]: https://github.com/Gozala
