@@ -10,6 +10,10 @@ DB. Read `README.md` for the layout.
   under `plugins/`. Everything in there ships to every user of the plugin.
 - Supporting files for a skill (reference docs, scripts, examples) go next to
   its `SKILL.md`, in the same directory.
+- Files that more than one skill reads go in `plugins/dialog-db/shared/`. A
+  skill reads them through `${CLAUDE_PLUGIN_ROOT}/shared/`. A script that other
+  skills run stays with the skill that owns it, and they run it through
+  `${CLAUDE_PLUGIN_ROOT}/skills/<skill-name>/`.
 
 ## Skill conventions
 
