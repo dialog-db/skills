@@ -1,0 +1,17 @@
+{
+  "name": "bb-plugin-dialog-db-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MPL-2.0",
+  "engines": {
+    "bb": ">=0.52.0"
+  },
+  "bb": {
+    "name": "Dialog DB Skills",
+    "description": "Design and documentation skills for Dialog DB contributors.",
+    "branding": { "icon": "BookOpen" },
+    "server": "./bb-plugin.ts",
+    "skills": ["bb/skills"]
+  }
+}

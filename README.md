@@ -2,13 +2,15 @@
 
 Shared [agent skills] for people (and agents) working on [Dialog DB].
 
-This repository is a Claude Code [plugin marketplace]. It publishes one plugin,
-`dialog-db`. Its skills are invoked as `/dialog-db:<skill>`, and agents can also
-load them on their own when a task matches a skill's description.
+This repository packages the same design skills for Claude Code and BB.
 
 ## Install
 
-In Claude Code:
+### Claude Code
+
+Install from the [plugin marketplace] and invoke a skill as
+`/dialog-db:<skill>`. Agents can also load skills when a task matches their
+descriptions.
 
 ```
 /plugin marketplace add dialog-db/skills
@@ -34,6 +36,26 @@ this to that repository's `.claude/settings.json`:
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
 
+### BB
+
+Install the plugin from Git on BB 0.52.0 or newer:
+
+```sh
+bb plugin install https://github.com/dialog-db/skills
+```
+
+The skills appear as `/explore`, `/specify`, `/explain`, `/define`, and
+`/voice` in BB threads backed by a provider such as Codex. Installations track
+the default branch. Update from BB's Updates screen or run:
+
+```sh
+bb plugin update dialog-db-skills
+```
+
+For versioned installs, use
+`bb plugin install 'git:https://github.com/dialog-db/skills.git@^0.1.0'`
+once the `v0.1.0` tag is available. BB then updates within that range.
+
 ## Skills
 
 Five skills keep the design of a project in a design corpus: one folder,
@@ -52,8 +74,8 @@ a glossary that the three share.
 - `voice` holds the shared writing voice, and a check script that tests a draft
   against it. The other four load it.
 
-The skills read their own reference files from where Claude Code installs the
-plugin. In auto mode, which interactive sessions start in by default, those
+In Claude Code, the skills read reference files from the installed plugin.
+In auto mode, which interactive sessions start in by default, those
 reads need no prompt. In Manual mode, the first read asks for permission once.
 To skip that prompt, add this rule to your settings:
 
@@ -70,6 +92,7 @@ plugins/dialog-db/
   skills/<skill-name>/SKILL.md       one directory per skill
   shared/                            files that several skills read
 templates/SKILL.md                   starting point for a new skill
+bb/skills/                           generated BB skill packages
 ```
 
 ## Adding a skill
@@ -84,14 +107,23 @@ templates/SKILL.md                   starting point for a new skill
 2. Set `name` to the directory name, write the `description`, and write the
    body. See [AGENTS.md](AGENTS.md) for the conventions.
 
-3. Validate:
+3. Regenerate the BB packages after editing skills or their references. BB's
+   Git installer reads the checked-in packages, each with its own reference
+   files and scripts. Commit the generated changes with the source edits.
+
+   ```sh
+   node scripts/package-bb-skills.mjs
+   bb plugin build .
+   ```
+
+4. Validate:
 
    ```sh
    claude plugin validate .
    claude plugin validate plugins/dialog-db
    ```
 
-4. Try it out before you push. Either load the plugin straight from disk:
+5. Try it out before you push. Either load the plugin straight from disk:
 
    ```sh
    claude --plugin-dir ./plugins/dialog-db

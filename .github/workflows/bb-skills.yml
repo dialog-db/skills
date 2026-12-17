@@ -1,0 +1,26 @@
+name: BB skill packages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  generated:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node scripts/package-bb-skills.mjs
+      - run: |
+          changes=$(git status --short --untracked-files=all -- bb/skills)
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            echo 'Run node scripts/package-bb-skills.mjs and commit the changes.'
+            exit 1
+          fi
