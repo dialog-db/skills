@@ -6,7 +6,32 @@ This repository shares one set of design skills across Claude Code, Codex, and B
 
 ## Install
 
-### Claude Code
+### BB
+
+Install once from Git on BB 0.52.0 or newer to use the skills across BB
+providers, including the server-side bb harness:
+
+```sh
+bb plugin install https://github.com/dialog-db/skills
+```
+
+Use `/explore`, `/specify`, `/explain`, `/define`, or `/voice` where the
+provider offers a skill picker. In the bb harness, ask for the skill by name.
+The harness reads it through the `dialog_db_read` tool. Both routes use the
+same files under `plugins/dialog-db/`. You can also read a file directly with
+`bb dialog-db read skills/explore/SKILL.md`.
+
+Installations track the default branch. Update from BB's Updates screen or run:
+
+```sh
+bb plugin update dialog-db-skills
+```
+
+For versioned installs, use
+`bb plugin install 'git:https://github.com/dialog-db/skills.git@^0.1.0'`
+once the `v0.1.0` tag is available. BB then updates within that range.
+
+### Standalone Claude Code
 
 Install from the [plugin marketplace] and invoke a skill as
 `/dialog-db:<skill>`. Agents can also load skills when a task matches their
@@ -36,7 +61,7 @@ this to that repository's `.claude/settings.json`:
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
 
-### Codex, including Codex threads in BB
+### Standalone Codex
 
 On the machine running Codex, add the existing marketplace and install the plugin:
 
@@ -54,31 +79,6 @@ install its latest copy, run:
 codex plugin marketplace upgrade dialog-db
 codex plugin add dialog-db@dialog-db
 ```
-
-### BB
-
-To manage installation centrally in BB and share the skills across its
-providers, install from Git on BB 0.52.0 or newer:
-
-```sh
-bb plugin install https://github.com/dialog-db/skills
-```
-
-The skills appear as `/explore`, `/specify`, `/explain`, `/define`, and
-`/voice` in BB threads backed by a provider such as Codex. BB and Claude Code
-use the same files under `plugins/dialog-db/`. BB provides
-`bb dialog-db read` for shared references that live outside the active skill's
-directory.
-
-Installations track the default branch. Update from BB's Updates screen or run:
-
-```sh
-bb plugin update dialog-db-skills
-```
-
-For versioned installs, use
-`bb plugin install 'git:https://github.com/dialog-db/skills.git@^0.1.0'`
-once the `v0.1.0` tag is available. BB then updates within that range.
 
 ## Skills
 
@@ -116,7 +116,7 @@ plugins/dialog-db/
   skills/<skill-name>/SKILL.md       one directory per skill
   shared/                            files that several skills read
 templates/SKILL.md                   starting point for a new skill
-bb/server.ts                         BB adapter for shared skill files
+bb/server.ts                         BB adapter for loading skills and references
 ```
 
 ## Adding a skill

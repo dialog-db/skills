@@ -1,37 +1,65 @@
 import type { BbPluginApi } from "@get-bb/plugin-sdk";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
 // Both the source entry and the built entry sit one level below the package.
-const source = new URL("../plugins/dialog-db/", import.meta.url);
-const assets = new Map([
-  ["design-corpus", new URL("shared/design-corpus.md", source)],
-  ["voice", new URL("skills/voice/SKILL.md", source)],
-  ["voice-check", new URL("skills/voice/check.sh", source)],
-  ["voice-checklist", new URL("skills/voice/check.md", source)],
-  ["voice-credits", new URL("skills/voice/CREDITS.md", source)],
-]);
+const source = fileURLToPath(new URL("../plugins/dialog-db/", import.meta.url));
 
-export default function plugin(bb: BbPluginApi) {
-  const usage = `bb dialog-db read <${[...assets.keys()].join("|")}>`;
+export default async function plugin(bb: BbPluginApi) {
+  const assets = new Map<string, string>();
+  for (const directory of ["skills", "shared"]) {
+    const entries = await readdir(join(source, directory), {
+      recursive: true,
+      withFileTypes: true,
+    });
+    for (const entry of entries) {
+      if (!entry.isFile()) continue;
+      const path = join(entry.parentPath, entry.name);
+      assets.set(relative(source, path).split(sep).join("/"), path);
+    }
+  }
+  const paths = [...assets.keys()].sort();
+
   bb.cli.register({
     name: "dialog-db",
-    summary: "Read a shared file from the installed Dialog DB skills.",
-    commands: [{ name: "read", summary: "Print a shared file", usage }],
+    summary: "Read a file from the installed Dialog DB skills.",
+    commands: [{ name: "read", summary: "Print a skill or reference file", usage: "bb dialog-db read <path>" }],
     async run(argv) {
       const [command, name] = argv;
       const asset = assets.get(name);
       if (command !== "read" || argv.length !== 2 || !asset) {
-        return { exitCode: 2, stderr: `Usage: ${usage}\n` };
+        return { exitCode: 2, stderr: `Usage: bb dialog-db read <path>\n\n${paths.join("\n")}\n` };
       }
       return { exitCode: 0, stdout: await readFile(asset, "utf8") };
     },
   });
 
-  bb.agents.contributeInstructions(() => [
-    "When using Dialog DB skills in a BB thread, use the skill's own directory for its local references.",
-    "If the Claude plugin paths are unavailable, use the installed plugin's shared files:",
-    "- For `${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md`, run `bb dialog-db read design-corpus`.",
-    "- For `dialog-db:voice`, load the `voice` skill or run `bb dialog-db read voice`. If its local references are unavailable, use `bb dialog-db read voice-checklist` for `check.md` and `bb dialog-db read voice-credits` for `CREDITS.md`.",
-    "- For either path to the voice checker, use the script next to the loaded `voice` skill if that directory is available. Otherwise write `bb dialog-db read voice-check` to a temporary file. Only run `sh` on that file if the read succeeds. Pass the draft paths, preserve the checker's exit status, and remove the temporary file afterward.",
-  ].join("\n"));
+  bb.agents.registerTool({
+    name: "dialog_db_read",
+    description: "Read an installed Dialog DB skill or a reference file it uses.",
+    instructions: [
+      "For Dialog DB design-corpus work, load the matching skill. Use the native skill catalog when available, or call dialog_db_read with skills/<name>/SKILL.md.",
+      "The workflows are explore for design discussions, specify for specifications, explain for explainers, define for glossary terms, and voice for writing and review.",
+      "If a reference is outside the active skill directory or a Claude path variable is unavailable, read it with dialog_db_read or `bb dialog-db read <path>`. Paths are relative to the installed Dialog DB plugin root.",
+      "Use shared/design-corpus.md for the corpus guide and skills/voice/SKILL.md for dialog-db:voice. Resolve local Markdown links within the directory of the file that contains them.",
+      "Run skills/voice/check.sh on the draft's machine. Use the installed script if it is accessible there. Otherwise read it with the tool or CLI, save it to a temporary file on that machine, run it with sh, and remove the temporary file after preserving its exit status. If you have no shell on that machine, review the draft against skills/voice/check.md and report that the checker did not run.",
+    ].join("\n"),
+    parameters: {
+      type: "object",
+      properties: {
+        path: { type: "string", enum: paths, description: "Path relative to the installed plugin root." },
+      },
+      required: ["path"],
+      additionalProperties: false,
+    },
+    async execute(input) {
+      const { path } = input as { path: string };
+      const asset = assets.get(path);
+      if (!asset) {
+        return { isError: true, content: [{ type: "text", text: "Unknown Dialog DB skill file." }] };
+      }
+      return await readFile(asset, "utf8");
+    },
+  });
 }
