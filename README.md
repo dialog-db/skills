@@ -2,13 +2,15 @@
 
 Shared [agent skills] for people (and agents) working on [Dialog DB].
 
-This repository is a Claude Code [plugin marketplace]. It publishes one plugin,
-`dialog-db`. Its skills are invoked as `/dialog-db:<skill>`, and agents can also
-load them on their own when a task matches a skill's description.
+This repository shares one set of design skills across Claude Code and BB.
 
 ## Install
 
-In Claude Code:
+### Claude Code
+
+Install from the [plugin marketplace] and invoke a skill as
+`/dialog-db:<skill>`. Agents can also load skills when a task matches their
+descriptions.
 
 ```
 /plugin marketplace add dialog-db/skills
@@ -34,6 +36,12 @@ this to that repository's `.claude/settings.json`:
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
 
+### BB
+
+On BB 0.52.0 or newer, run `bb plugin install https://github.com/dialog-db/skills`.
+In bb harness, ask for a skill by name. See the [BB plugin guide] for updates
+and other installation options.
+
 ## Skills
 
 Six skills keep the design of a project in a design corpus: one folder,
@@ -56,8 +64,8 @@ a glossary that the three share.
 - `voice` holds the shared writing voice, and a check script that tests a draft
   against it. The other five load it.
 
-The skills read their own reference files from where Claude Code installs the
-plugin. In auto mode, which interactive sessions start in by default, those
+In Claude Code, the skills read reference files from the installed plugin.
+In auto mode, which interactive sessions start in by default, those
 reads need no prompt. In Manual mode, the first read asks for permission once.
 To skip that prompt, add this rule to your settings:
 
@@ -74,6 +82,7 @@ plugins/dialog-db/
   skills/<skill-name>/SKILL.md       one directory per skill
   shared/                            files that several skills read
 templates/SKILL.md                   starting point for a new skill
+bb/server.ts                         BB adapter for loading skills and references
 ```
 
 ## Adding a skill
@@ -93,9 +102,10 @@ templates/SKILL.md                   starting point for a new skill
    ```sh
    claude plugin validate .
    claude plugin validate plugins/dialog-db
+   bb plugin build .
    ```
 
-4. Try it out before you push. Either load the plugin straight from disk:
+4. Try it out before you push. Either load the Claude plugin straight from disk:
 
    ```sh
    claude --plugin-dir ./plugins/dialog-db
@@ -113,6 +123,7 @@ templates/SKILL.md                   starting point for a new skill
 
 [MPL-2.0](LICENSE), the same as Dialog DB.
 
+[BB plugin guide]: https://github.com/get-bb/bb/blob/main/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md#distributing-a-plugin
 [agent skills]: https://agentskills.io/
 [Dialog DB]: https://github.com/dialog-db/dialog-db
 [plugin marketplace]: https://code.claude.com/docs/en/plugin-marketplaces
