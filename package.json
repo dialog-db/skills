@@ -11,7 +11,7 @@
     "name": "Dialog DB Skills",
     "description": "Design and documentation skills for Dialog DB contributors.",
     "branding": { "icon": "BookOpen" },
-    "server": "./bb-plugin.ts",
-    "skills": ["bb/skills"]
+    "server": "./bb/server.ts",
+    "skills": ["plugins/dialog-db/skills"]
   }
 }

@@ -45,8 +45,12 @@ bb plugin install https://github.com/dialog-db/skills
 ```
 
 The skills appear as `/explore`, `/specify`, `/explain`, `/define`, and
-`/voice` in BB threads backed by a provider such as Codex. Installations track
-the default branch. Update from BB's Updates screen or run:
+`/voice` in BB threads backed by a provider such as Codex. BB and Claude Code
+use the same files under `plugins/dialog-db/`. BB provides
+`bb dialog-db read` for shared references that live outside the active skill's
+directory.
+
+Installations track the default branch. Update from BB's Updates screen or run:
 
 ```sh
 bb plugin update dialog-db-skills
@@ -92,7 +96,7 @@ plugins/dialog-db/
   skills/<skill-name>/SKILL.md       one directory per skill
   shared/                            files that several skills read
 templates/SKILL.md                   starting point for a new skill
-bb/skills/                           generated BB skill packages
+bb/server.ts                         BB adapter for shared skill files
 ```
 
 ## Adding a skill
@@ -107,23 +111,15 @@ bb/skills/                           generated BB skill packages
 2. Set `name` to the directory name, write the `description`, and write the
    body. See [AGENTS.md](AGENTS.md) for the conventions.
 
-3. Regenerate the BB packages after editing skills or their references. BB's
-   Git installer reads the checked-in packages, each with its own reference
-   files and scripts. Commit the generated changes with the source edits.
-
-   ```sh
-   node scripts/package-bb-skills.mjs
-   bb plugin build .
-   ```
-
-4. Validate:
+3. Validate:
 
    ```sh
    claude plugin validate .
    claude plugin validate plugins/dialog-db
+   bb plugin build .
    ```
 
-5. Try it out before you push. Either load the plugin straight from disk:
+4. Try it out before you push. Either load the Claude plugin straight from disk:
 
    ```sh
    claude --plugin-dir ./plugins/dialog-db
