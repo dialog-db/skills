@@ -1,8 +1,8 @@
 # The design corpus
 
-The `explore`, `specify`, and `explain` skills share this file. It describes the
-folder they write, how to find it, which way links point, how much weight each
-kind of document carries, and who decides.
+The `explore`, `research`, `specify`, and `explain` skills share this file. It
+describes the folder they write, how to find it, which way links point, how much
+weight each kind of document carries, and who decides.
 
 ## What the corpus holds
 
@@ -12,7 +12,9 @@ in the order that work produces them:
 
 1. An exploration is the record of working out a problem and an approach with a
    person, following Rich Hickey's talk [Design in Practice] ([transcript]).
-   The `explore` skill writes explorations under `exploration/`.
+   The `explore` skill writes explorations under `exploration/`. An exploration
+   can hold evidence: reports of measurements, which the `research` skill
+   produces before the exploration or during it.
 2. A specification states what an implementation must do, so that a person who
    was not part of the work can build a compatible implementation. Each
    specification has a number. Specification 000 is the foundation: it holds the
@@ -35,6 +37,7 @@ design/
     README.md                the index of explorations, by state
     {name}/README.md         the top story of one exploration
     {name}/...               its other files, as its phases need them
+    {name}/evidence/         reports of what research measured, with their data
   specification/
     README.md                the index of specifications
     000-foundation.md        the conventions and the process
@@ -102,6 +105,9 @@ reasons.
 - An exploration holds the history: what people knew, thought, and tried. Old
   reasoning pulls new work toward it, so read an exploration when a person names
   it, or when your skill works in it.
+- An evidence report states what was measured, of the code at one commit. It
+  supports a decision and makes none. Evidence belongs to the exploration whose
+  folder holds it, and another exploration cites it with a link.
 - Before you rely on a document you opened directly, read its entry in its
   folder's index. The entry tells you whether a later document revised or
   replaced it.
