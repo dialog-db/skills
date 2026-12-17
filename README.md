@@ -6,40 +6,7 @@ This repository shares one set of design skills across Claude Code and BB.
 
 ## Install
 
-### BB
-
-Install once from Git on BB 0.52.0 or newer to use the skills across BB
-providers, including the server-side bb harness:
-
-```sh
-bb plugin install https://github.com/dialog-db/skills
-```
-
-Select a skill by name in the provider's skill picker, or ask for it by name
-in the bb harness. The harness reads it through the `dialog_db_read` tool.
-Both routes discover skills under `plugins/dialog-db/skills/` when the
-plugin loads. You can also read a file directly with
-`bb dialog-db read skills/research/SKILL.md`.
-
-The BB reader resolves the same literal paths that the skills use in Claude
-Code. Keep the path single-quoted in a shell so the reader can expand it:
-
-```sh
-bb dialog-db read '${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md'
-bb dialog-db read '${CLAUDE_SKILL_DIR}/check.sh' voice
-```
-
-Installations track the default branch. Update from BB's Updates screen or run:
-
-```sh
-bb plugin update dialog-db-skills
-```
-
-For versioned installs, use
-`bb plugin install 'git:https://github.com/dialog-db/skills.git@^0.1.0'`
-once the `v0.1.0` tag is available. BB then updates within that range.
-
-### Standalone Claude Code
+### Claude Code
 
 Install from the [plugin marketplace] and invoke a skill as
 `/dialog-db:<skill>`. Agents can also load skills when a task matches their
@@ -68,6 +35,12 @@ this to that repository's `.claude/settings.json`:
 
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
+
+### BB
+
+On BB 0.52.0 or newer, run `bb plugin install https://github.com/dialog-db/skills`.
+In bb harness, ask for a skill by name. See the [BB plugin guide] for updates
+and other installation options.
 
 ## Skills
 
@@ -150,6 +123,7 @@ bb/server.ts                         BB adapter for loading skills and reference
 
 [MPL-2.0](LICENSE), the same as Dialog DB.
 
+[BB plugin guide]: https://github.com/get-bb/bb/blob/main/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md#distributing-a-plugin
 [agent skills]: https://agentskills.io/
 [Dialog DB]: https://github.com/dialog-db/dialog-db
 [plugin marketplace]: https://code.claude.com/docs/en/plugin-marketplaces
