@@ -15,11 +15,11 @@ providers, including the server-side bb harness:
 bb plugin install https://github.com/dialog-db/skills
 ```
 
-Use `/explore`, `/specify`, `/explain`, `/define`, or `/voice` where the
-provider offers a skill picker. In the bb harness, ask for the skill by name.
-The harness reads it through the `dialog_db_read` tool. Both routes use the
-same files under `plugins/dialog-db/`. You can also read a file directly with
-`bb dialog-db read skills/explore/SKILL.md`.
+Select a skill by name in the provider's skill picker, or ask for it by name
+in the bb harness. The harness reads it through the `dialog_db_read` tool.
+Both routes discover skills under `plugins/dialog-db/skills/` when the
+plugin loads. You can also read a file directly with
+`bb dialog-db read skills/research/SKILL.md`.
 
 Installations track the default branch. Update from BB's Updates screen or run:
 

@@ -20,6 +20,7 @@ export default async function plugin(bb: BbPluginApi) {
     }
   }
   const paths = [...assets.keys()].sort();
+  const skillFiles = paths.filter((path) => /^skills\/[^/]+\/SKILL\.md$/.test(path));
 
   bb.cli.register({
     name: "dialog-db",
@@ -39,8 +40,8 @@ export default async function plugin(bb: BbPluginApi) {
     name: "dialog_db_read",
     description: "Read an installed Dialog DB skill or a reference file it uses.",
     instructions: [
-      "For Dialog DB design-corpus work, load the matching skill. Use the native skill catalog when available, or call dialog_db_read with skills/<name>/SKILL.md.",
-      "The workflows are explore for design discussions, specify for specifications, explain for explainers, define for glossary terms, and voice for writing and review.",
+      "For Dialog DB work, load the matching skill from the native catalog or by calling dialog_db_read with one of the installed skill paths.",
+      `Installed skills: ${skillFiles.join(", ")}.`,
       "If a reference is outside the active skill directory or a Claude path variable is unavailable, read it with dialog_db_read or `bb dialog-db read <path>`. Paths are relative to the installed Dialog DB plugin root.",
       "Use shared/design-corpus.md for the corpus guide and skills/voice/SKILL.md for dialog-db:voice. Resolve local Markdown links within the directory of the file that contains them.",
       "Run skills/voice/check.sh on the draft's machine. Use the installed script if it is accessible there. Otherwise read it with the tool or CLI, save it to a temporary file on that machine, run it with sh, and remove the temporary file after preserving its exit status. If you have no shell on that machine, review the draft against skills/voice/check.md and report that the checker did not run.",
