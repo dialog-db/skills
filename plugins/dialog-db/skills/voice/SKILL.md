@@ -4,9 +4,10 @@ description: >-
   The shared writing voice of a design corpus (a `design/` folder of
   explorations, specifications, and explainers, in any project), with a check
   pass that tests a draft through a bundled POSIX shell script, `check.sh`. The
-  explore, specify, explain, and define skills load it before they draft, and
-  run its check pass before they finish. Use it directly when someone asks to
-  write, revise, or check a document of a design corpus in this voice.
+  explore, research, specify, explain, and define skills load it before they
+  draft, and run its check pass before they finish. Use it directly when
+  someone asks to write, revise, or check a document of a design corpus in this
+  voice.
 allowed-tools:
   - Bash(sh "${CLAUDE_SKILL_DIR}/check.sh" *)
 ---

@@ -63,7 +63,7 @@ Run `/plugin marketplace update dialog-db` to pull new skills.
 
 ## Skills
 
-Five skills keep the design of a project in a design corpus: one folder,
+Six skills keep the design of a project in a design corpus: one folder,
 `design/` by default, that holds explorations, specifications, explainers, and
 a glossary that the three share.
 
@@ -71,13 +71,17 @@ a glossary that the three share.
   [Design in Practice] ([transcript]), and records the work as an exploration.
   It grew out of the [`design` skill] that Irakli ([Gozala]) wrote for Dialog
   DB.
+- `research` answers a design question with measurements, before an exploration
+  or during one. The code stays on a branch, and the evidence goes into the
+  exploration. It grew out of Irakli's [`research` skill], and follows Stuart
+  Halloway's [Debugging with the Scientific Method].
 - `specify` writes the numbered specifications that state what an
   implementation must do.
 - `explain` writes explainers that introduce the system to a newcomer.
 - `define` helps a person sift the corpus's jargon and decide which words
   become terms, and keeps the glossary.
 - `voice` holds the shared writing voice, and a check script that tests a draft
-  against it. The other four load it.
+  against it. The other five load it.
 
 In Claude Code, the skills read reference files from the installed plugin.
 In auto mode, which interactive sessions start in by default, those
@@ -144,4 +148,6 @@ bb/server.ts                         BB adapter for loading skills and reference
 [Design in Practice]: https://www.youtube.com/watch?v=c5QF2HjHLSE
 [transcript]: https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/DesignInPractice.md
 [`design` skill]: https://github.com/dialog-db/dialog-db/blob/main/.claude/skills/design/SKILL.md
+[`research` skill]: https://github.com/dialog-db/dialog-db/blob/main/.claude/skills/research/SKILL.md
+[Debugging with the Scientific Method]: https://github.com/matthiasn/talk-transcripts/blob/master/Halloway_Stuart/DebuggingWithTheScientificMethod.md
 [Gozala]: https://github.com/Gozala

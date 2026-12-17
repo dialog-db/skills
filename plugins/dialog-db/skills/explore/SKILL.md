@@ -42,10 +42,15 @@ decisions with their reasons written down.
      index too, in case a later exploration revised it. Open the sitting with
      the four questions of reflective inquiry, asked together as one check-in,
      and continue where the agenda points.
+     When a claim names a `research/` branch, check whether its evidence is in.
    - To start, make `exploration/{name}/README.md` from the template in
      files.md, with the title the person gives, the state undecided, and the
      phase Describe. Add it to the index. Name the folder in plain words, and
      keep that name when the title changes, so that links to it keep working.
+     When evidence from earlier research prompted the exploration, bring it in
+     as the `dialog-db:research` skill describes. It describes the situation, so
+     the problem still needs stating, with the approach that was measured left
+     out of it.
 2. Read the accepted specifications and the explainers that the subject
    touches. Check the status of each specification in `specification/README.md`,
    and treat an explainer of a draft or a proposed specification as work in
@@ -70,7 +75,9 @@ decisions with their reasons written down.
    chooses to, and then record its facts in the cell, with a link.
 8. When a question turns on what code would show, such as a benchmark, a probe
    of a runtime, or a toy version of an algorithm, propose the code, as
-   method.md describes under "Code in an exploration".
+   method.md describes under "Code in an exploration". When the result
+   needs a report of its own to be trusted, suggest the `dialog-db:research`
+   skill.
 9. Record each decision in the history, under the name of the person who made
    it. Name the column chosen, each yellow or red cell whose cost the person
    accepts, and each hypothesis and opinion the decision rests on. A person sets

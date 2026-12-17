@@ -153,7 +153,7 @@ Hickey says "coding happens throughout": design needs experiments to answer
 interim questions. Write code whenever a question turns on what code would
 show:
 
-- a benchmark of two approaches
+- a quick benchmark of two approaches
 - a probe of a runtime environment, a platform, or a library
 - a toy version of an algorithm, to see how it behaves
 - a prototype, to try an interface or a flow
@@ -171,9 +171,16 @@ come out the other way.
 Link to the code at a commit, so the link keeps pointing at the same code, and
 record what it showed: the result in the claim and in the cell, and the
 commands that reproduce it. The code stays as prior art. A person decides
-whether it seeds the build, and the build may look entirely different. A large
-experiment can move to a research practice of the project, when it has one,
-with a link from the claim it tests.
+whether it seeds the build, and the build may look entirely different.
+
+When the result needs a report of its own to be trusted, use the
+`dialog-db:research` skill. A decision that turns on a close comparison, or on
+several measures, usually does. Research can run before an exploration or during
+any phase of one. The claim stays an open hypothesis, with the name of the
+research branch, until the evidence report lands in the exploration's
+`evidence/` folder. Other questions can go on in the meantime. When the person
+decides before the evidence arrives, the history says that the decision rests on
+an open hypothesis.
 
 [Design in Practice]: https://www.youtube.com/watch?v=c5QF2HjHLSE
 [transcript]: https://github.com/matthiasn/talk-transcripts/blob/master/Hickey_Rich/DesignInPractice.md
