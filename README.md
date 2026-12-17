@@ -2,7 +2,7 @@
 
 Shared [agent skills] for people (and agents) working on [Dialog DB].
 
-This repository packages the same design skills for Claude Code and BB.
+This repository shares one set of design skills across Claude Code, Codex, and BB.
 
 ## Install
 
@@ -36,9 +36,29 @@ this to that repository's `.claude/settings.json`:
 The plugin has no pinned `version`, so Claude Code detects updates by commit.
 Run `/plugin marketplace update dialog-db` to pull new skills.
 
+### Codex, including Codex threads in BB
+
+On the machine running Codex, add the existing marketplace and install the plugin:
+
+```sh
+codex plugin marketplace add dialog-db/skills
+codex plugin add dialog-db@dialog-db
+```
+
+Codex lists the skills as `dialog-db:explore`, `dialog-db:specify`,
+`dialog-db:explain`, `dialog-db:define`, and `dialog-db:voice`. Start a new
+Codex thread to see the installed skills. To refresh the marketplace and
+install its latest copy, run:
+
+```sh
+codex plugin marketplace upgrade dialog-db
+codex plugin add dialog-db@dialog-db
+```
+
 ### BB
 
-Install the plugin from Git on BB 0.52.0 or newer:
+To manage installation centrally in BB and share the skills across its
+providers, install from Git on BB 0.52.0 or newer:
 
 ```sh
 bb plugin install https://github.com/dialog-db/skills

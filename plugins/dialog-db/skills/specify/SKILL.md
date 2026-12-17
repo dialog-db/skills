@@ -24,7 +24,8 @@ the text.
 ## Before you write
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md`, and find the corpus as
-   it describes.
+   it describes. If the plugin root variable is unavailable, resolve
+   `../../shared/design-corpus.md` relative to this `SKILL.md`.
 2. Load the `dialog-db:voice` skill.
 3. Read [specification.md](specification.md) for the header, the sections, and
    the rules, and [voice.md](voice.md) for the examples.

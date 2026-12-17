@@ -24,7 +24,8 @@ and records what the person decides.
 ## Before a sitting
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md`, and find the corpus as
-   it describes.
+   it describes. If the plugin root variable is unavailable, resolve
+   `../../shared/design-corpus.md` relative to this `SKILL.md`.
 2. Load the `dialog-db:voice` skill.
 3. Read [terms.md](terms.md) for the glossary, the Vocabulary heading, and the
    rules for a definition.

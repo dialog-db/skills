@@ -95,6 +95,8 @@ any update to an index, on each file you changed:
 
 1. Run `sh "${CLAUDE_SKILL_DIR}/check.sh" FILE...`. Another skill runs it as
    `sh "${CLAUDE_PLUGIN_ROOT}/skills/voice/check.sh" FILE...`.
+   If the Claude paths are unavailable, resolve [check.sh](check.sh) next to
+   this `SKILL.md` and pass its absolute path to `sh`.
    - The script takes the kind of each file from its folder. To set it, add
      `--kind exploration|specification|explainer|prose` anywhere on the
      command line.
