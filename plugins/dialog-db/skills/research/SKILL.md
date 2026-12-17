@@ -57,9 +57,13 @@ that exist only on this machine, say so once.
 ## Before you start
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md`, and look for the corpus
-   as it describes. Research that comes before an exploration can run without a
-   corpus, so create one only when an exploration starts.
-2. Load the `dialog-db:voice` skill.
+   as it describes. If the plugin root variable is unavailable, resolve
+   `../../shared/design-corpus.md` relative to this `SKILL.md` or read
+   `shared/design-corpus.md` with BB's `dialog_db_read` tool. Research that comes
+   before an exploration can run without a corpus, so create one only when an
+   exploration starts.
+2. Load the `voice` skill (`dialog-db:voice` in Claude Code). In the BB harness,
+   read `skills/voice/SKILL.md` with `dialog_db_read`.
 3. Read [measuring.md](measuring.md) before you plan an experiment, and
    [evidence.md](evidence.md) before you write a report.
 4. Look for earlier work on the question. Search the local and the remote
