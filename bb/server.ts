@@ -21,17 +21,31 @@ export default async function plugin(bb: BbPluginApi) {
   }
   const paths = [...assets.keys()].sort();
   const skillFiles = paths.filter((path) => /^skills\/[^/]+\/SKILL\.md$/.test(path));
+  const pluginRoot = "${CLAUDE_PLUGIN_ROOT}/";
+  const skillDirectory = "${CLAUDE_SKILL_DIR}/";
 
+  function resolveAsset(path: string, skill?: string) {
+    if (path.startsWith(pluginRoot)) {
+      return assets.get(path.slice(pluginRoot.length));
+    }
+    if (path.startsWith(skillDirectory) && skill) {
+      return assets.get(`skills/${skill}/${path.slice(skillDirectory.length)}`);
+    }
+    return assets.get(path);
+  }
+
+  const usage = "bb dialog-db read <path> [skill]";
   bb.cli.register({
     name: "dialog-db",
     summary: "Read a file from the installed Dialog DB skills.",
-    commands: [{ name: "read", summary: "Print a skill or reference file", usage: "bb dialog-db read <path>" }],
+    commands: [{ name: "read", summary: "Print a skill or reference file", usage }],
     async run(argv) {
-      const [command, name] = argv;
-      const asset = assets.get(name);
-      if (command !== "read" || argv.length !== 2 || !asset) {
-        return { exitCode: 2, stderr: `Usage: bb dialog-db read <path>\n\n${paths.join("\n")}\n` };
+      const [command, path, skill] = argv;
+      if (command !== "read" || !path || argv.length > 3) {
+        return { exitCode: 2, stderr: `Usage: ${usage}\n\n${paths.join("\n")}\n` };
       }
+      const asset = resolveAsset(path, skill);
+      if (!asset) return { exitCode: 2, stderr: `Unknown Dialog DB skill file: ${path}\n` };
       return { exitCode: 0, stdout: await readFile(asset, "utf8") };
     },
   });
@@ -42,21 +56,22 @@ export default async function plugin(bb: BbPluginApi) {
     instructions: [
       "For Dialog DB work, load the matching skill from the native catalog or by calling dialog_db_read with one of the installed skill paths.",
       `Installed skills: ${skillFiles.join(", ")}.`,
-      "If a reference is outside the active skill directory or a Claude path variable is unavailable, read it with dialog_db_read or `bb dialog-db read <path>`. Paths are relative to the installed Dialog DB plugin root.",
+      "If a reference is outside the active skill directory or a Claude path variable is unavailable, pass the original path to dialog_db_read or `bb dialog-db read <path> [skill]`. The reader resolves a literal `${CLAUDE_PLUGIN_ROOT}/…` from the installed plugin. For a literal `${CLAUDE_SKILL_DIR}/…`, supply the skill name, such as `voice`. Single-quote the path when using the CLI so the shell passes it literally.",
       "Use shared/design-corpus.md for the corpus guide and skills/voice/SKILL.md for dialog-db:voice. Resolve local Markdown links within the directory of the file that contains them.",
       "Run skills/voice/check.sh on the draft's machine. Use the installed script if it is accessible there. Otherwise read it with the tool or CLI, save it to a temporary file on that machine, run it with sh, and remove the temporary file after preserving its exit status. If you have no shell on that machine, review the draft against skills/voice/check.md and report that the checker did not run.",
     ].join("\n"),
     parameters: {
       type: "object",
       properties: {
-        path: { type: "string", enum: paths, description: "Path relative to the installed plugin root." },
+        path: { type: "string", description: "Plugin-relative path, or a literal path starting with ${CLAUDE_PLUGIN_ROOT}/ or ${CLAUDE_SKILL_DIR}/." },
+        skill: { type: "string", description: "Skill directory name for a ${CLAUDE_SKILL_DIR} path." },
       },
       required: ["path"],
       additionalProperties: false,
     },
     async execute(input) {
-      const { path } = input as { path: string };
-      const asset = assets.get(path);
+      const { path, skill } = input as { path: string; skill?: string };
+      const asset = resolveAsset(path, skill);
       if (!asset) {
         return { isError: true, content: [{ type: "text", text: "Unknown Dialog DB skill file." }] };
       }

@@ -26,8 +26,7 @@ decisions with their reasons written down.
 ## Before a sitting
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md`, and find the corpus as
-   it describes. If the plugin root variable is unavailable, resolve
-   `../../shared/design-corpus.md` relative to this `SKILL.md`.
+   it describes.
 2. Load the `dialog-db:voice` skill.
 3. Read [method.md](method.md). Read [files.md](files.md) when you create or
    change a file of the exploration, and [voice.md](voice.md) before you write

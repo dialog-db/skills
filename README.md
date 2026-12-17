@@ -21,6 +21,14 @@ Both routes discover skills under `plugins/dialog-db/skills/` when the
 plugin loads. You can also read a file directly with
 `bb dialog-db read skills/research/SKILL.md`.
 
+The BB reader resolves the same literal paths that the skills use in Claude
+Code. Keep the path single-quoted in a shell so the reader can expand it:
+
+```sh
+bb dialog-db read '${CLAUDE_PLUGIN_ROOT}/shared/design-corpus.md'
+bb dialog-db read '${CLAUDE_SKILL_DIR}/check.sh' voice
+```
+
 Installations track the default branch. Update from BB's Updates screen or run:
 
 ```sh
