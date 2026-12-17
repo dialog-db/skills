@@ -150,4 +150,8 @@ then leaves them correct.
   decision rests on an open hypothesis, the history says so.
 - `prior-art.md`: how other systems handle the same problem, each claim linked
   to that system's own documentation and marked as reported, not measured.
+- `evidence/{name}.md`: a report of what research measured, with its data and
+  charts in `evidence/{name}/`. The `dialog-db:research` skill writes it, and
+  the claims and the matrix cells link to it. Its presence means that the
+  research is complete.
 - `diagrams/`: diagrams of the problem first, then of the solution.
